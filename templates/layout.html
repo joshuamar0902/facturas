@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="robots" content="{{ROBOTS}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="theme-color" content="#1e40af">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:image" content="{{SITE_URL}}/static/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"{{SITE_NAME}}","url":"{{SITE_URL}}","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-MX","offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"}}
+</script>
+{{ADS_HEAD}}
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="/" aria-label="{{SITE_NAME}}, inicio">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M9 10h9M9 15h14M9 20h14M9 25h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 7l4 4-4 4" stroke="#86efac" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs></svg>
+      <span>{{SITE_NAME}}</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="/#convertir">Convertir</a>
+      <a href="/#precios">Precios</a>
+      <a href="/guias">Guías</a>
+      <a href="/#faq">Preguntas</a>
+      <div class="nav-auth-mobile" data-auth="out">
+        <a class="btn ghost block" href="/entrar">Iniciar sesión</a>
+        <a class="btn primary block" href="/registro">Crear cuenta gratis</a>
+      </div>
+    </nav>
+
+    <div class="top-actions">
+      <a class="plan-badge" id="planBadge" href="/#precios" title="Tu plan y uso de hoy">
+        <span class="dot"></span><span id="planLbl">Plan Gratis</span>
+        <span class="meter" aria-hidden="true"><i id="planMeter"></i></span>
+      </a>
+
+      <div class="auth-out" data-auth="out">
+        <a class="btn text" href="/entrar">Iniciar sesión</a>
+        <a class="btn primary sm" href="/registro">Crear cuenta</a>
+      </div>
+
+      <div class="user-menu" data-auth="in" hidden>
+        <button class="avatar-btn" id="userBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu">
+          <span class="avatar" id="userAvatar">?</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="menu" id="userMenu" role="menu" hidden>
+          <div class="menu-head">
+            <b id="userName">—</b>
+            <span class="muted small" id="userEmail"></span>
+          </div>
+          <a role="menuitem" href="/cuenta">Mi cuenta</a>
+          <a role="menuitem" href="/#convertir">Convertir XML</a>
+          <a role="menuitem" href="/#precios">Planes</a>
+          <button role="menuitem" type="button" class="danger" data-logout>Cerrar sesión</button>
+        </div>
+      </div>
+
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="contenido">
+{{CONTENT}}
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <a class="logo" href="/">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1e40af"/><path d="M9 10h9M9 15h14M9 20h14M9 25h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 7l4 4-4 4" stroke="#86efac" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{SITE_NAME}}</span>
+      </a>
+      <p>Convierte facturas electrónicas CFDI a Excel. Hecho en México para contadores, despachos y negocios.</p>
+    </div>
+    <nav aria-label="Producto">
+      <b>Producto</b>
+      <a href="/#convertir">Convertidor</a>
+      <a href="/#precios">Precios</a>
+      <a href="/cuenta">Mi cuenta</a>
+      <a href="/api/docs">API</a>
+    </nav>
+    <nav aria-label="Recursos">
+      <b>Recursos</b>
+      <a href="/guias">Guías</a>
+      <a href="/acerca">Acerca de</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+    <nav aria-label="Legal">
+      <b>Legal</b>
+      <a href="/privacidad">Aviso de privacidad</a>
+      <a href="/terminos">Términos</a>
+    </nav>
+  </div>
+  <p class="wrap legal">© {{YEAR}} {{SITE_NAME}}. No estamos afiliados al SAT. Verifica siempre tus cifras antes de declarar.</p>
+</footer>
+
+<dialog id="keyDialog" class="dialog" aria-labelledby="keyTitle">
+  <form method="dialog" class="dialog-in" id="keyForm">
+    <h2 id="keyTitle">Entrar con llave de acceso</h2>
+    <p class="muted">Si te enviamos una llave por correo, pégala aquí. Se guarda solo en este navegador.</p>
+    <label class="field">Llave de acceso
+      <input id="keyInput" autocomplete="off" spellcheck="false" placeholder="ej. pro_9f3c…">
+    </label>
+    <p id="keyMsg" class="muted small" role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn ghost" id="keyClear">Quitar llave</button>
+      <button type="button" class="btn ghost" id="keyCancel">Cerrar</button>
+      <button type="submit" class="btn primary" id="keySave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script id="config" type="application/json">{{CONFIG_JSON}}</script>
+<script src="/static/app.js?v=3" defer></script>
+</body>
+</html>

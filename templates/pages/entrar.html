@@ -1,0 +1,51 @@
+<main class="auth">
+  <div class="wrap auth-grid">
+    <section class="auth-card card">
+      <p class="eyebrow">Bienvenido de vuelta</p>
+      <h1>Inicia sesión</h1>
+      <p class="muted">Entra para usar tu plan en cualquier computadora.</p>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <label class="field">Correo
+          <input type="email" name="email" autocomplete="email" required placeholder="tucorreo@empresa.com">
+        </label>
+        <label class="field">
+          <span class="field-row">Contraseña <a class="small" href="/contacto?asunto=password">¿La olvidaste?</a></span>
+          <span class="pw">
+            <input type="password" name="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+            <button type="button" class="pw-toggle" aria-label="Mostrar contraseña">Ver</button>
+          </span>
+        </label>
+        <p class="form-msg" role="alert"></p>
+        <button class="btn primary big block" type="submit">Entrar</button>
+      </form>
+
+      <div class="or"><span>o</span></div>
+      <button type="button" class="btn ghost block" id="openKey">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10H18m-3 0v3m-3-3v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Entrar con llave de acceso
+      </button>
+      <p class="center small muted auth-switch">¿No tienes cuenta? <a href="/registro">Créala gratis</a></p>
+    </section>
+
+    <aside class="auth-aside">
+      <div class="aside-in">
+        <h2>Tu contabilidad mensual, en un clic</h2>
+        <ul class="checks">
+          <li>Sube un ZIP con todas las facturas del mes</li>
+          <li>Hojas de Conceptos, por RFC, por mes y por tipo</li>
+          <li>Tu plan te sigue en cualquier computadora</li>
+          <li>Llave de API para automatizar (Despacho)</li>
+        </ul>
+        <div class="mini-sheet" aria-hidden="true">
+          <div class="ms-bar"><span></span><span></span><span></span></div>
+          <div class="ms-row h"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row t"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>

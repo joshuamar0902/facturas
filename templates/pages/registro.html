@@ -1,0 +1,57 @@
+<main class="auth">
+  <div class="wrap auth-grid">
+    <section class="auth-card card">
+      <p class="eyebrow" id="regEyebrow">Gratis · Sin tarjeta</p>
+      <h1>Crea tu cuenta</h1>
+      <p class="muted" id="regSub">Empieza gratis y cambia a Pro o Despacho cuando lo necesites.</p>
+
+      <div class="plan-pick" id="planPick" hidden>
+        <span>Plan elegido:</span> <b id="planPickName">Pro</b>
+        <span class="muted small">Al crear tu cuenta te llevamos al pago.</span>
+      </div>
+
+      <form class="auth-form" id="signupForm" novalidate>
+        <label class="field"><span>Nombre o despacho <span class="muted small">(opcional)</span></span>
+          <input type="text" name="nombre" autocomplete="name" maxlength="80" placeholder="Ej. Contadores Martínez">
+        </label>
+        <label class="field">Correo
+          <input type="email" name="email" autocomplete="email" required placeholder="tucorreo@empresa.com">
+        </label>
+        <label class="field">Contraseña
+          <span class="pw">
+            <input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+            <button type="button" class="pw-toggle" aria-label="Mostrar contraseña">Ver</button>
+          </span>
+          <span class="strength" aria-hidden="true"><i></i></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="acepto" required>
+          <span>Acepto los <a href="/terminos" target="_blank">términos</a> y el <a href="/privacidad" target="_blank">aviso de privacidad</a>.</span>
+        </label>
+        <p class="form-msg" role="alert"></p>
+        <button class="btn primary big block" type="submit">Crear cuenta</button>
+      </form>
+      <p class="center small muted auth-switch">¿Ya tienes cuenta? <a href="/entrar">Inicia sesión</a></p>
+    </section>
+
+    <aside class="auth-aside">
+      <div class="aside-in">
+        <h2>Lo que incluye tu cuenta</h2>
+        <ul class="checks">
+          <li>{{GRATIS_DIARIO}} XML al día gratis, para siempre</li>
+          <li>Pro desde ${{PRO_PRECIO}} MXN/mes: {{PRO_DIARIO}} XML al día y ZIP</li>
+          <li>Despacho: {{DESPACHO_DIARIO}} XML al día y API</li>
+          <li>No guardamos tus facturas: solo tu correo y plan</li>
+        </ul>
+        <div class="mini-sheet" aria-hidden="true">
+          <div class="ms-bar"><span></span><span></span><span></span></div>
+          <div class="ms-row h"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row"><i></i><i></i><i></i><i></i></div>
+          <div class="ms-row t"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>

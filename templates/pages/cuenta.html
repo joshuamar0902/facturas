@@ -1,0 +1,89 @@
+<main class="page account" id="account">
+  <div class="wrap">
+    <div class="acc-loading" id="accLoading"><span class="spinner"></span> Cargando tu cuenta…</div>
+
+    <div id="accBody" hidden>
+      <header class="acc-head">
+        <div class="acc-hello">
+          <span class="avatar lg" id="accAvatar">?</span>
+          <div>
+            <h1 id="accTitle">Hola</h1>
+            <p class="muted" id="accEmail"></p>
+          </div>
+        </div>
+        <a class="btn primary" href="/#convertir">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Convertir XML
+        </a>
+      </header>
+
+      <div class="notice" id="payNotice" hidden>
+        <div>
+          <b>Completa tu pago para activar <span id="payPlanName">Pro</span></b>
+          <p class="small">Paga con el mismo correo de tu cuenta. Activamos tu plan en cuanto se confirme (normalmente en minutos).</p>
+        </div>
+        <a class="btn success" id="payBtn" href="#">Ir a pagar</a>
+      </div>
+
+      <div class="acc-grid">
+        <section class="card pad acc-plan">
+          <div class="acc-card-head">
+            <h2>Tu plan</h2>
+            <span class="pill" id="accPlanPill">Gratis</span>
+          </div>
+          <p class="muted small" id="accPlanUntil"></p>
+          <div class="usage">
+            <div class="usage-top"><span>XML convertidos hoy</span><b id="accUsage">0 / 0</b></div>
+            <div class="usage-bar"><i id="accUsageBar"></i></div>
+            <p class="muted small">El contador se reinicia cada día.</p>
+          </div>
+          <ul class="feat-list" id="accFeats"></ul>
+          <div class="acc-upgrade" id="accUpgrade">
+            <a class="btn primary block" data-plan-btn="pro" href="/#precios">Cambiar a Pro · ${{PRO_PRECIO}}/mes</a>
+            <a class="btn ghost block" data-plan-btn="despacho" href="/#precios">Despacho · ${{DESPACHO_PRECIO}}/mes</a>
+          </div>
+        </section>
+
+        <section class="card pad">
+          <div class="acc-card-head">
+            <h2>Llave de API</h2>
+            <span class="pill soft">Pro y Despacho</span>
+          </div>
+          <p class="muted small">Úsala en el header <code>X-API-Key</code> para convertir desde tus sistemas. <a href="/api/docs">Ver documentación</a>.</p>
+          <div class="keybox" id="keyBox">
+            <code id="keyValue">Sin llave todavía</code>
+            <button type="button" class="btn ghost sm" id="keyCopy" hidden>Copiar</button>
+          </div>
+          <p class="small warn-txt" id="keyWarn" hidden>Cópiala ahora: por seguridad no la volveremos a mostrar.</p>
+          <button type="button" class="btn ghost" id="keyGen">Generar llave</button>
+        </section>
+
+        <section class="card pad">
+          <h2>Seguridad</h2>
+          <form class="auth-form" id="pwForm" novalidate>
+            <label class="field">Contraseña actual
+              <input type="password" name="actual" autocomplete="current-password" required>
+            </label>
+            <label class="field">Nueva contraseña
+              <input type="password" name="nueva" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+            </label>
+            <p class="form-msg" role="alert"></p>
+            <button class="btn ghost" type="submit">Cambiar contraseña</button>
+          </form>
+          <hr class="sep">
+          <button type="button" class="btn ghost danger-btn" data-logout>Cerrar sesión</button>
+        </section>
+
+        <section class="card pad">
+          <h2>¿Necesitas ayuda?</h2>
+          <p class="muted small">Facturación, cambio de plan, cancelación o un XML que no se lee bien.</p>
+          <div class="help-links">
+            <a class="btn ghost block" href="mailto:{{CONTACT_EMAIL}}">Escribir a {{CONTACT_EMAIL}}</a>
+            <a class="btn ghost block" href="{{WHATSAPP_URL}}" rel="noopener">Contactar por {{WHATSAPP_LABEL}}</a>
+          </div>
+          <p class="muted small" id="accSince"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

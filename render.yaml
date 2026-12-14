@@ -1,0 +1,28 @@
+# Blueprint de Render: New + > Blueprint > conecta tu repo de GitHub.
+services:
+  - type: web
+    name: facturas-a-excel
+    runtime: docker
+    plan: free            # cambia a "starter" para que no se duerma y poder usar disco
+    healthCheckPath: /healthz
+    envVars:
+      - key: SITE_NAME
+        value: FacturasAExcel
+      - key: SITE_URL
+        sync: false       # ej. https://facturasaexcel.com
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: LEGAL_NAME
+        sync: false
+      - key: IP_SALT
+        generateValue: true
+      - key: PRO_KEYS
+        sync: false
+      - key: DESPACHO_KEYS
+        sync: false
+      - key: PAY_PRO_URL
+        sync: false
+      - key: PAY_DESPACHO_URL
+        sync: false
+      - key: ADSENSE_CLIENT
+        sync: false

@@ -1,0 +1,29 @@
+<main class="page"><article class="prose">
+<p class="meta"><a href="/guias">Guías</a> · Actualizada el {{UPDATED}}</p>
+<h1>¿Qué es el UUID o folio fiscal de una factura?</h1>
+<p>El <b>UUID</b> (identificador único universal), también llamado <b>folio fiscal</b>, es el número que identifica a cada factura electrónica en México. No hay dos facturas con el mismo UUID.</p>
+
+<h2>¿Cómo se ve?</h2>
+<p>Son 32 caracteres (números y letras de la A a la F) separados por guiones en cinco bloques, 36 caracteres en total. Por ejemplo:</p>
+<p><code>5F2A1C3E-7B44-4D0A-9E61-2B8F0C9D91C0</code></p>
+
+<h2>¿Quién lo asigna?</h2>
+<p>Lo asigna el <b>proveedor de certificación (PAC)</b> en el momento de “timbrar” la factura. Por eso está dentro del complemento <b>Timbre Fiscal Digital</b> del XML, junto con la fecha de timbrado.</p>
+
+<h2>¿Dónde lo encuentro?</h2>
+<ul>
+  <li><b>En el PDF:</b> normalmente aparece como “Folio fiscal”.</li>
+  <li><b>En el XML:</b> en el nodo <code>tfd:TimbreFiscalDigital</code>, atributo <code>UUID</code>.</li>
+  <li><b>En nuestro Excel:</b> en la columna <b>UUID</b> de cada factura.</li>
+</ul>
+
+<h2>¿Para qué sirve?</h2>
+<ul>
+  <li><b>Verificar</b> que una factura existe y no está cancelada: en el verificador de CFDI del SAT capturas el folio fiscal y los RFC del emisor y del receptor.</li>
+  <li><b>Relacionar</b> documentos: una nota de crédito o un complemento de pago se ligan a la factura original por su UUID.</li>
+  <li><b>Evitar duplicados</b> en tu contabilidad. Nuestro convertidor descarta automáticamente los XML con UUID repetido.</li>
+</ul>
+
+<div class="callout"><b>¿El “folio” y el “folio fiscal” son lo mismo?</b> No. El <i>folio</i> (y la <i>serie</i>) los pone quien emite para su control interno, y se pueden repetir entre emisores. El <i>folio fiscal</i> es el UUID y es único.</div>
+<p class="back-cta"><a class="btn primary" href="/#convertir">Convertir mis XML a Excel</a></p>
+</article></main>

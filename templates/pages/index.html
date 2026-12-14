@@ -1,0 +1,228 @@
+<main>
+<section class="hero" id="convertir">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">CFDI 3.3 y 4.0 · Sin registro · Gratis</p>
+      <h1>Tus facturas XML del SAT, <span class="grad">en Excel en segundos</span></h1>
+      <p class="lead">Arrastra tus XML y descarga un Excel limpio con UUID, RFC, subtotal, IVA, retenciones y total de cada factura. Con filtros y totales listos para trabajar.</p>
+      <ul class="trust">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6 3v5c0 4-3 7-6 8-3-1-6-4-6-8V5l6-3z"/></svg>No guardamos tus archivos</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2L4 11h5l-1 7 7-9h-5l1-7z"/></svg>Cientos de XML en segundos</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ingreso, egreso, pago y nómina</li>
+      </ul>
+      <div class="hero-cta" data-auth="out">
+        <a class="btn ghost" href="/registro">Crear cuenta gratis</a>
+        <span class="muted small">¿Ya pagaste? <a href="/entrar">Inicia sesión</a></span>
+      </div>
+    </div>
+
+    <div class="card converter" id="converter">
+      <div class="converter-top">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="small muted">Convertidor CFDI → Excel</span>
+        <span class="lock small"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Privado</span>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
+        <input type="file" id="file" multiple accept=".xml,.zip,text/xml,application/xml,application/zip" hidden>
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 34V22m-5 5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="drop-title">Arrastra aquí tus XML</p>
+        <p class="drop-hint" id="dropHint">o <u>elige archivos</u> · <span id="limite">Gratis: hasta {{GRATIS_DIARIO}} XML al día</span></p>
+      </div>
+
+      <div id="fileArea" hidden>
+        <div class="file-head">
+          <b id="fileCount">0 archivos</b>
+          <span class="muted small" id="fileSize"></span>
+          <button type="button" class="link" id="addMore">+ Agregar</button>
+          <button type="button" class="link danger" id="clearFiles">Quitar todos</button>
+        </div>
+        <ul class="chips" id="chips"></ul>
+      </div>
+
+      <div class="progress" id="progress" hidden>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p class="small muted" id="progressTxt">Subiendo…</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary big" id="go" disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Convertir a Excel
+        </button>
+        <button type="button" class="btn ghost" id="demo">Probar con ejemplos</button>
+      </div>
+      <p class="small muted center">Tus archivos se procesan en memoria y se descartan al terminar.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">{{AD_TOP}}</div>
+
+<section class="wrap results" id="results" hidden aria-live="polite">
+  <div class="results-head">
+    <div>
+      <p class="eyebrow ok">✓ Conversión lista</p>
+      <h2 id="resTitle">0 facturas convertidas</h2>
+      <p class="muted" id="resSub"></p>
+    </div>
+    <a class="btn success big" id="download" href="#" download>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m-4-4l4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Descargar Excel
+    </a>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="res-grid">
+    <div class="card pad">
+      <h3>Principales emisores <span class="muted small">por total en MXN</span></h3>
+      <ol class="bars" id="bars"></ol>
+    </div>
+    <div class="card pad">
+      <h3>Tipos de comprobante</h3>
+      <ul class="tipos" id="tipos"></ul>
+      <h3 class="mt">Hojas de tu Excel</h3>
+      <ul class="sheets" id="sheets"></ul>
+    </div>
+  </div>
+
+  <details class="card pad errores" id="errBox" hidden>
+    <summary><b id="errTitle">Archivos omitidos</b> <span class="muted small">(clic para ver)</span></summary>
+    <ul id="errList"></ul>
+  </details>
+
+  <div class="upsell card" id="upsell" hidden>
+    <div>
+      <h3>Desbloquea el Excel completo</h3>
+      <p id="upsellTxt">Con Pro obtienes la hoja de Conceptos, resumen por proveedor, por mes y por tipo, sube un ZIP con todo el mes y sin anuncios.</p>
+    </div>
+    <a class="btn primary" href="#precios">Ver Pro desde ${{PRO_PRECIO}}/mes</a>
+  </div>
+</section>
+
+<section class="wrap strip" aria-label="Compatibilidad">
+  <span>Compatible con</span>
+  <b>CFDI 4.0</b><b>CFDI 3.3</b><b>Ingreso</b><b>Egreso</b><b>Pago</b><b>Nómina</b><b>USD y otras monedas</b>
+</section>
+
+<section class="wrap section" id="como">
+  <h2 class="section-title">Así de fácil</h2>
+  <ol class="steps">
+    <li><span class="step-n">1</span><h3>Descarga tus XML</h3><p>Desde el portal del SAT o de tu correo. <a href="/guias/descargar-xml-sat">¿Cómo?</a></p></li>
+    <li><span class="step-n">2</span><h3>Arrástralos aquí</h3><p>Sueltos o, con Pro, en un ZIP con todo el mes.</p></li>
+    <li><span class="step-n">3</span><h3>Descarga tu Excel</h3><p>Con filtros, totales que respetan los filtros y formato de moneda.</p></li>
+  </ol>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Hecho para el cierre de mes</h2>
+  <p class="section-sub">Todo lo que necesitas para revisar tus facturas sin copiar ni pegar.</p>
+  <div class="features">
+    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><h3>Una fila por factura</h3><p>Fecha, UUID, RFC y nombre de emisor y receptor, uso CFDI, método y forma de pago.</p></div>
+    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M7 7h.01M17 17h.01"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><h3>Impuestos separados</h3><p>IVA trasladado, IVA retenido, ISR retenido e IEPS en su propia columna.</p></div>
+    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><h3>Total en pesos</h3><p>Facturas en dólares convertidas con el tipo de cambio que trae cada CFDI.</p></div>
+    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Resúmenes listos</h3><p>Totales por proveedor, por mes y por tipo de comprobante (Pro).</p></div>
+    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></span><h3>ZIP del mes completo</h3><p>Sube el ZIP que descargas del SAT, sin descomprimir (Pro).</p></div>
+    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Privado por diseño</h3><p>Procesamos en memoria y descartamos tus XML al terminar. Nunca los guardamos.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2 class="section-title">Lo que obtienes</h2>
+  <p class="section-sub">Una tabla de Excel real: filtra por RFC, por mes o por tipo y los totales se recalculan solos.</p>
+  <div class="sheet-preview" role="img" aria-label="Ejemplo del Excel generado">
+    <div class="sp-bar"><span></span><span></span><span></span><b>facturas_cfdi.xlsx</b></div>
+    <div class="sp-scroll">
+    <table>
+      <thead><tr><th>Fecha</th><th>UUID</th><th>Tipo</th><th>RFC Emisor</th><th>Nombre Emisor</th><th>SubTotal</th><th>IVA</th><th>ISR Ret.</th><th>Total MXN</th></tr></thead>
+      <tbody>
+        <tr><td>2026-11-03</td><td>5F2A…91C0</td><td>I - Ingreso</td><td>EKU9003173C9</td><td>Escuela Kemper Urgate</td><td>$12,500.00</td><td>$2,000.00</td><td>$0.00</td><td>$14,500.00</td></tr>
+        <tr><td>2026-11-08</td><td>A71B…0E44</td><td>I - Ingreso</td><td>CDE180215QX1</td><td>Consultoría Demo</td><td>$8,000.00</td><td>$1,280.00</td><td>$800.00</td><td>$8,480.00</td></tr>
+        <tr><td>2026-11-15</td><td>C09D…7A12</td><td>E - Egreso</td><td>EKU9003173C9</td><td>Escuela Kemper Urgate</td><td>$1,000.00</td><td>$160.00</td><td>$0.00</td><td>$1,160.00</td></tr>
+        <tr class="tot"><td>TOTALES</td><td></td><td></td><td></td><td></td><td>$21,500.00</td><td>$3,440.00</td><td>$800.00</td><td>$24,140.00</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="sp-tabs"><span class="on">Facturas</span><span>Conceptos <i>Pro</i></span><span>Por RFC emisor <i>Pro</i></span><span>Por mes <i>Pro</i></span><span>Por tipo <i>Pro</i></span></div>
+  </div>
+</section>
+
+<section class="wrap section" id="precios">
+  <h2 class="section-title">Precios claros</h2>
+  <p class="section-sub">Empieza gratis. Cambia de plan o cancela cuando quieras.</p>
+  <div class="plans">
+    <div class="plan" data-plan="gratis">
+      <h3>Gratis</h3>
+      <p class="price">$0</p>
+      <p class="muted small">Para revisar unas cuantas facturas.</p>
+      <ul>
+        <li>{{GRATIS_DIARIO}} XML al día</li>
+        <li>Hoja de facturas con totales</li>
+        <li class="no">Subir ZIP</li>
+        <li class="no">Conceptos y resúmenes</li>
+        <li>Con anuncios</li>
+      </ul>
+      <a class="btn ghost block" href="#convertir">Usar gratis</a>
+    </div>
+    <div class="plan featured" data-plan="pro">
+      <span class="tag">Más popular</span>
+      <h3>Pro</h3>
+      <p class="price">${{PRO_PRECIO}}<small> MXN/mes</small></p>
+      <p class="muted small">Para tu contabilidad mensual.</p>
+      <ul>
+        <li>{{PRO_DIARIO}} XML al día</li>
+        <li>Sube un ZIP con todo el mes</li>
+        <li>Hoja de Conceptos</li>
+        <li>Resumen por RFC, por mes y por tipo</li>
+        <li>Sin anuncios ni marca</li>
+      </ul>
+      <a class="btn primary block" data-plan-btn="pro" href="/registro?plan=pro">Quiero Pro</a>
+    </div>
+    <div class="plan" data-plan="despacho">
+      <h3>Despacho</h3>
+      <p class="price">${{DESPACHO_PRECIO}}<small> MXN/mes</small></p>
+      <p class="muted small">Para contadores con muchos clientes.</p>
+      <ul>
+        <li>{{DESPACHO_DIARIO}} XML al día</li>
+        <li>Todo lo de Pro</li>
+        <li>Acceso por API</li>
+        <li>Soporte por {{WHATSAPP_LABEL}}</li>
+      </ul>
+      <a class="btn ghost block" data-plan-btn="despacho" href="/registro?plan=despacho">Quiero Despacho</a>
+    </div>
+  </div>
+  <p class="plans-note muted small"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pago seguro. Tu plan se activa en tu cuenta: entra desde cualquier computadora con tu correo y contraseña.</p>
+</section>
+
+<div class="wrap">{{AD_BOTTOM}}</div>
+
+<section class="wrap section narrow" id="faq">
+  <h2 class="section-title">Preguntas frecuentes</h2>
+  <details class="faq"><summary>¿Cómo convierto un XML de factura a Excel?</summary>
+    <p>Descarga tus facturas XML desde el portal del SAT o desde tu correo, arrástralas al recuadro de arriba y presiona <b>Convertir a Excel</b>. Obtendrás una hoja con fecha, UUID, RFC y nombre del emisor y receptor, subtotal, IVA trasladado, retenciones de IVA e ISR y total de cada factura, con la suma al final.</p></details>
+  <details class="faq"><summary>¿Es seguro subir mis facturas?</summary>
+    <p>Los archivos viajan cifrados (HTTPS), se procesan en memoria y se descartan al terminar. No guardamos copia de tus XML ni del Excel. Además, el lector de XML está protegido contra archivos maliciosos.</p></details>
+  <details class="faq"><summary>¿Funciona con CFDI 4.0?</summary>
+    <p>Sí. Lee CFDI versión 3.3 y 4.0: facturas de ingreso, egreso (notas de crédito), traslado, pago y nómina (datos generales).</p></details>
+  <details class="faq"><summary>¿Qué pasa con las facturas en dólares?</summary>
+    <p>Se respetan los importes originales y además agregamos la columna <b>Total MXN</b>, que multiplica el total por el tipo de cambio que viene en la factura.</p></details>
+  <details class="faq"><summary>¿Qué pasa si subo la misma factura dos veces?</summary>
+    <p>Detectamos duplicados por UUID y solo cuentan una vez. Verás la lista de omitidos después de convertir.</p></details>
+  <details class="faq"><summary>¿Necesito crear una cuenta?</summary>
+    <p>No para el plan Gratis: puedes convertir sin registrarte. La cuenta sirve para usar Pro o Despacho, ver tu uso del día y generar tu llave de API.</p></details>
+  <details class="faq"><summary>¿Cómo funciona el plan Pro?</summary>
+    <p>Crea tu cuenta, elige Pro o Despacho y paga con el mismo correo. En cuanto se confirma el pago activamos tu plan: solo <a href="/entrar">inicia sesión</a> y se activan ZIP, hojas extra y se quitan los anuncios, en cualquier computadora.</p></details>
+</section>
+
+<section class="wrap section">
+  <div class="cta card">
+    <div>
+      <h2>Aprende a sacarle jugo a tus XML</h2>
+      <p class="muted">Guías prácticas para descargar tus facturas, entender el UUID y usar el Excel en tu contabilidad.</p>
+    </div>
+    <a class="btn ghost" href="/guias">Ver guías</a>
+  </div>
+</section>
+</main>
