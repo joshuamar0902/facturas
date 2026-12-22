@@ -7,7 +7,7 @@
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="robots" content="{{ROBOTS}}">
 <link rel="canonical" href="{{CANONICAL}}">
-<meta name="theme-color" content="#1e40af">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{DESCRIPTION}}">
@@ -16,7 +16,8 @@
 <meta property="og:image" content="{{SITE_URL}}/static/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/styles.css?v=3">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/static/styles.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"{{SITE_NAME}}","url":"{{SITE_URL}}","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-MX","offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"}}
 </script>
@@ -27,7 +28,7 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="logo" href="/" aria-label="{{SITE_NAME}}, inicio">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M9 10h9M9 15h14M9 20h14M9 25h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 7l4 4-4 4" stroke="#86efac" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs></svg>
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1c2230"/><path d="M9 11h14M9 16h14M9 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
       <span>{{SITE_NAME}}</span>
     </a>
 
@@ -70,6 +71,11 @@
         </div>
       </div>
 
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Modo oscuro" aria-pressed="false">
+        <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+
       <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -85,7 +91,7 @@
   <div class="wrap footer-in">
     <div class="footer-brand">
       <a class="logo" href="/">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1e40af"/><path d="M9 10h9M9 15h14M9 20h14M9 25h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21 7l4 4-4 4" stroke="#86efac" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1c2230"/><path d="M9 11h14M9 16h14M9 21h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
         <span>{{SITE_NAME}}</span>
       </a>
       <p>Convierte facturas electrónicas CFDI a Excel. Hecho en México para contadores, despachos y negocios.</p>
@@ -130,6 +136,7 @@
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <script id="config" type="application/json">{{CONFIG_JSON}}</script>
-<script src="/static/app.js?v=3" defer></script>
+<script src="/static/app.js?v=5" defer></script>
+<script src="/static/motion.js?v=5" defer></script>
 </body>
 </html>
