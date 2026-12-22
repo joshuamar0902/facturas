@@ -16,7 +16,8 @@
 <meta property="og:image" content="{{SITE_URL}}/static/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/static/styles.css?v=4">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/static/styles.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"{{SITE_NAME}}","url":"{{SITE_URL}}","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es-MX","offers":{"@type":"Offer","price":"0","priceCurrency":"MXN"}}
 </script>
@@ -69,6 +70,11 @@
           <button role="menuitem" type="button" class="danger" data-logout>Cerrar sesión</button>
         </div>
       </div>
+
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Modo oscuro" aria-pressed="false">
+        <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
 
       <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
@@ -130,6 +136,7 @@
 
 <div id="toasts" class="toasts" aria-live="polite"></div>
 <script id="config" type="application/json">{{CONFIG_JSON}}</script>
-<script src="/static/app.js?v=4" defer></script>
+<script src="/static/app.js?v=5" defer></script>
+<script src="/static/motion.js?v=5" defer></script>
 </body>
 </html>
