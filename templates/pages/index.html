@@ -2,23 +2,22 @@
 <section class="hero" id="convertir">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">CFDI 3.3 y 4.0 · Sin registro · Gratis</p>
-      <h1>Tus facturas XML del SAT, <span class="grad">en Excel en segundos</span></h1>
+      <p class="eyebrow"><b>Gratis</b> CFDI 3.3 y 4.0 · Sin registro</p>
+      <h1>Tus facturas XML del SAT, en Excel en segundos</h1>
       <p class="lead">Arrastra tus XML y descarga un Excel limpio con UUID, RFC, subtotal, IVA, retenciones y total de cada factura. Con filtros y totales listos para trabajar.</p>
+      <div class="hero-cta" data-auth="out">
+        <a class="btn ghost" href="/registro">Crear cuenta gratis</a>
+        <span class="muted small">¿Ya pagaste? <a href="/entrar">Inicia sesión</a></span>
+      </div>
       <ul class="trust">
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6 3v5c0 4-3 7-6 8-3-1-6-4-6-8V5l6-3z"/></svg>No guardamos tus archivos</li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2L4 11h5l-1 7 7-9h-5l1-7z"/></svg>Cientos de XML en segundos</li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-8" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ingreso, egreso, pago y nómina</li>
       </ul>
-      <div class="hero-cta" data-auth="out">
-        <a class="btn ghost" href="/registro">Crear cuenta gratis</a>
-        <span class="muted small">¿Ya pagaste? <a href="/entrar">Inicia sesión</a></span>
-      </div>
     </div>
 
     <div class="card converter" id="converter">
       <div class="converter-top">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="small muted">Convertidor CFDI → Excel</span>
         <span class="lock small"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Privado</span>
       </div>
@@ -118,14 +117,51 @@
 
 <section class="wrap section">
   <h2 class="section-title">Hecho para el cierre de mes</h2>
-  <p class="section-sub">Todo lo que necesitas para revisar tus facturas sin copiar ni pegar.</p>
-  <div class="features">
-    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><h3>Una fila por factura</h3><p>Fecha, UUID, RFC y nombre de emisor y receptor, uso CFDI, método y forma de pago.</p></div>
-    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M7 7h.01M17 17h.01"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><h3>Impuestos separados</h3><p>IVA trasladado, IVA retenido, ISR retenido e IEPS en su propia columna.</p></div>
-    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><h3>Total en pesos</h3><p>Facturas en dólares convertidas con el tipo de cambio que trae cada CFDI.</p></div>
-    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Resúmenes listos</h3><p>Totales por proveedor, por mes y por tipo de comprobante (Pro).</p></div>
-    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></span><h3>ZIP del mes completo</h3><p>Sube el ZIP que descargas del SAT, sin descomprimir (Pro).</p></div>
-    <div class="feature"><span class="f-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Privado por diseño</h3><p>Procesamos en memoria y descartamos tus XML al terminar. Nunca los guardamos.</p></div>
+  <p class="section-sub">Todo lo que necesitas para revisar tus facturas sin copiar ni pegar. Datos de ejemplo.</p>
+  <div class="bento">
+    <div class="tile w4">
+      <p><b>Una fila por factura.</b> Fecha, UUID, RFC y nombre de emisor y receptor, uso CFDI, método y forma de pago.</p>
+      <div class="demo" aria-hidden="true">
+        <div><span><em>03 nov</em>&nbsp; Escuela Kemper Urgate</span><span>$14,500.00</span></div>
+        <div><span><em>08 nov</em>&nbsp; Consultoría Demo</span><span>$8,480.00</span></div>
+        <div><span><em>15 nov</em>&nbsp; Escuela Kemper Urgate</span><span>$1,160.00</span></div>
+      </div>
+    </div>
+    <div class="tile w2">
+      <p><b>Impuestos separados.</b> IVA trasladado, IVA retenido, ISR retenido e IEPS, cada uno en su columna.</p>
+      <div class="demo" aria-hidden="true">
+        <div><span><i></i>Subtotal</span><span>$8,000.00</span></div>
+        <div><span><i style="--c:var(--mint)"></i>IVA</span><span>$1,280.00</span></div>
+        <div><span><i style="--c:var(--durazno)"></i>ISR ret.</span><span>−$800.00</span></div>
+        <div class="sum"><span>Total</span><span>$8,480.00</span></div>
+      </div>
+    </div>
+    <div class="tile w2">
+      <p><b>Total en pesos.</b> Facturas en dólares convertidas con el tipo de cambio que trae cada CFDI.</p>
+      <div class="demo" aria-hidden="true">
+        <div><span>Total USD</span><span>$500.00</span></div>
+        <div><span>Tipo de cambio</span><span>18.50</span></div>
+        <div class="sum"><span>Total MXN</span><span>$9,250.00</span></div>
+      </div>
+    </div>
+    <div class="tile w4">
+      <p><b>Resúmenes listos.</b> Totales por proveedor, por mes y por tipo de comprobante (Pro).</p>
+      <div class="chart" aria-hidden="true"><span data-m="Jun" style="--h:42%"></span><span data-m="Jul" style="--h:64%"></span><span data-m="Ago" style="--h:51%"></span><span data-m="Sep" style="--h:78%"></span><span data-m="Oct" style="--h:69%"></span><span data-m="Nov" style="--h:96%"></span></div>
+    </div>
+    <div class="tile">
+      <p><b>ZIP del mes completo.</b> Sube el ZIP que descargas del SAT, sin descomprimir (Pro).</p>
+      <div class="demo" aria-hidden="true">
+        <div><span><i style="--c:var(--durazno)"></i>noviembre.zip</span><em>1 archivo</em></div>
+        <div><span><i></i>facturas_cfdi.xlsx</span><em>listo</em></div>
+      </div>
+    </div>
+    <div class="tile">
+      <p><b>Privado por diseño.</b> Procesamos en memoria y descartamos tus XML al terminar. Nunca los guardamos.</p>
+      <div class="demo" aria-hidden="true">
+        <div><span><i style="--c:var(--mint)"></i>Procesado en memoria</span><em>✓</em></div>
+        <div><span><i style="--c:var(--lila)"></i>Archivos descartados</span><em>✓</em></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -220,9 +256,9 @@
   <div class="cta card">
     <div>
       <h2>Aprende a sacarle jugo a tus XML</h2>
-      <p class="muted">Guías prácticas para descargar tus facturas, entender el UUID y usar el Excel en tu contabilidad.</p>
+      <p>Guías prácticas para descargar tus facturas, entender el UUID y usar el Excel en tu contabilidad.</p>
     </div>
-    <a class="btn ghost" href="/guias">Ver guías</a>
+    <a class="btn ghost" href="/guias">Ver guías →</a>
   </div>
 </section>
 </main>
